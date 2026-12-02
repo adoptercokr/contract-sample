@@ -631,7 +631,7 @@ export default function TenantSignPage() {
       {showSignPopup && (
         <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(15, 23, 42, 0.6)', zIndex: 5000 }} className="no-print">
           <div style={{ position: 'fixed', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', backgroundColor: '#fff', padding: '20px', borderRadius: '12px', width: '90%', maxWidth: '420px', boxShadow: '0 20px 25px -5px rgba(0,0,0,0.1)', zIndex: 5001 }}>
-            <h3 style={{ margin: '0 0 5px 0', fontSize: '14px', fontWeight: 'bold', color: '#1e293b', textAlign: 'center' }}>✍️ 모도 친필 수기 서명 패드</h3>
+            <h3 style={{ margin: '0 0 5px 0', fontSize: '14px', fontWeight: 'bold', color: '#1e293b', textAlign: 'center' }}>✍️ 전자 친필 수기 서명 패드</h3>
             <p style={{ textAlign: 'center', fontSize: '11px', color: '#64748b', margin: '0 0 15px 0' }}>네모 박스 안에 직접 손가락이나 마우스로 사인을 그려주세요.</p>
             
             <div style={{ border: '2px solid #cbd5e1', borderRadius: '6px', overflow: 'hidden', backgroundColor: '#f8fafc' }}>
