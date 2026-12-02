@@ -8,7 +8,6 @@ import {
   getDefaultSampleTemplates,
   getSampleContracts,
   getSampleTemplates,
-  resetAllSampleData,
   saveSampleTemplates,
   STORAGE_KEYS,
 } from '@/lib/sampleStore';
@@ -201,17 +200,6 @@ export default function AdminDashboard() {
     }
   };
 
-  const handleResetDemo = () => {
-    if (window.confirm('모든 체험 데이터를 초기 샘플 상태로 되돌리시겠습니까?')) {
-      resetAllSampleData();
-      const templates = loadTemplatesFromDB();
-      if (templates.length > 0) setContractData(templates[0].data);
-      setContractUrl('');
-      loadRealDatabaseData();
-      alert('🔄 초기 샘플 상태로 복원되었습니다.');
-    }
-  };
-
   // 🔗 고유 카카오톡 전송용 링크 주소를 손쉽게 클립보드에 실시간 재복사하는 유틸 함수
   const copyRowLink = (token: string) => {
     const generatedUrl = window.location.origin + '/sign/' + token;
@@ -233,7 +221,6 @@ export default function AdminDashboard() {
           <button onClick={() => setCurrentMenu('status')} style={{ padding: '0 20px', border: 'none', background: currentMenu === 'status' ? '#334155' : 'transparent', color: '#fff', fontSize: '14px', fontWeight: 'bold', cursor: 'pointer', borderBottom: currentMenu === 'status' ? '4px solid #38bdf8' : 'none' }}>📋 계약 진행 현황 ({stats.total}건)</button>
           <button onClick={() => setCurrentMenu('templates')} style={{ padding: '0 20px', border: 'none', background: currentMenu === 'templates' ? '#334155' : 'transparent', color: '#fff', fontSize: '14px', fontWeight: 'bold', cursor: 'pointer', borderBottom: currentMenu === 'templates' ? '4px solid #38bdf8' : 'none' }}>💾 계약서 양식 저장소 ({savedTemplates.length}/10)</button>
           <button onClick={() => setCurrentMenu('legal')} style={{ padding: '0 20px', border: 'none', background: currentMenu === 'legal' ? '#334155' : 'transparent', color: '#fff', fontSize: '14px', fontWeight: 'bold', cursor: 'pointer', borderBottom: currentMenu === 'legal' ? '4px solid #38bdf8' : 'none' }}>⚖️ 법적 효력 및 지침 안내</button>
-          <button onClick={handleResetDemo} style={{ marginLeft: '15px', padding: '0 14px', border: '1px solid #64748b', background: '#334155', color: '#e2e8f0', fontSize: '12px', fontWeight: 'bold', cursor: 'pointer', borderRadius: '4px', height: '32px', alignSelf: 'center' }}>🔄 샘플 초기화</button>
         </div>
       </div>
 
